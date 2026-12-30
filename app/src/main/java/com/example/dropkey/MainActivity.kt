@@ -1,15 +1,14 @@
 package com.example.dropkey
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.LinearLayout
-import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
@@ -17,13 +16,8 @@ class MainActivity : AppCompatActivity() {
         layout.orientation = LinearLayout.VERTICAL
         layout.setPadding(40, 40, 40, 40)
         
-        val title = Button(this)
-        title.text = "DropKey Setup"
-        title.isEnabled = false
-        layout.addView(title)
-        
         val btnEnable = Button(this)
-        btnEnable.text = "1. Enable DropKey"
+        btnEnable.text = "1. Enable DropKey in Settings"
         btnEnable.setOnClickListener {
             startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
         }
